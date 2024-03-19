@@ -1,0 +1,95 @@
+.users{
+    width: 100%;
+    position: relative;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: rgba(17, 12, 46, 0.15) 0px 6px 100px 0px;
+    padding: 30px 15px;
+
+}
+
+
+
+.user-profile{
+    width: 100%;
+    display: flex;
+    justify-content: flex-start;
+}
+
+
+
+.user-profile-infos{
+    width: 33%;
+}
+
+.user-profile-img{
+    width: 100%;
+    height: 250px;
+    position: relative;
+}
+
+.user-profile-img::before{
+    width: 40%;
+    height: 40%;
+    position: absolute;
+    display: block;
+    border-left: 7px solid #1d9bf0;
+    border-top: 7px solid #1d9bf0;
+    content: "";
+    left: 0;
+    top: 0;
+
+}
+
+.user-profile-img::after{
+    width: 40%;
+    height: 40%;
+    position: absolute;
+    display: block;
+    border-right: 7px solid #1d9bf0;
+    border-bottom: 7px solid #1d9bf0;
+    content: "";
+    right: 0;
+    bottom: 0;
+
+}
+
+.user-profile-img img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.user-profile-infos ul{
+    list-style-type: none;
+    padding-left: 0;
+    padding-top: 25px;
+}
+
+.user-profile-infos ul li{
+    display: block;
+    padding: 3px 0px;
+    font-size: 14px;
+    font-weight: 500;
+    display: flex;
+}
+
+.user-profile-infos ul li .user-profile-short-icon{
+    color: #1D9BF0;
+    display: inline-block;
+    margin-right: 10px;
+    font-size: 18px;
+    position: relative;
+    top: -4px;
+}
+
+
+
+.user-profile-content{
+    width: 67%;
+    padding-left:30px;
+
+}
+
+

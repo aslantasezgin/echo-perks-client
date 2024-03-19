@@ -1,0 +1,12 @@
+.user-task-chart{
+    width: 32%;
+    padding: 10px;
+}
+
+.chart-title{
+    font-size: 14px;
+    text-align: center;
+    font-weight: 500;
+    color: #aaa;
+    padding-bottom: 10px;
+}

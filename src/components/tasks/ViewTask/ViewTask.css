@@ -1,0 +1,111 @@
+.task-messages-content{
+    border-right: 1px solid #ddd;
+
+}
+
+.task-messages{
+    width: 100%;
+    min-height: 460px;
+    max-height: 460px;
+    overflow: auto;
+    padding: 15px 15px 0px 10px;
+}
+
+.text-message{
+    width: 100%;
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 14px;
+    box-shadow: rgba(17, 12, 46, 0.15) 0px 6px 20px 0px;
+    position: relative;
+    display: flex;
+    margin-bottom: 10px;
+   
+}
+
+.text-message.right{
+    text-align: right;
+}
+
+.text-message.right .text-message-icon{
+    order: 1;
+    left: 10px;
+}
+
+.text-message.right .text-message-date{
+    left: 17px;
+    right: inherit;
+}
+
+.text-message-icon{
+    background-color: #4EC2F0;
+    color: #fff;
+    width: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 40px;
+    border-radius: 50%;
+    position: relative;
+    left: -10px;
+    top: 6px;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.text-message-description{
+    width: 100%;
+    display: block;
+    padding: 3px 0px;
+    font-size: 14px;
+}
+
+.text-message-description h2{
+    font-size: 14px;
+}
+
+.text-message-date{
+    font-size: 13px;
+    color: #aaa;
+    position: absolute;
+    display: flex;
+    justify-content: flex-end;
+    right: 17px;
+    bottom: 8px;
+}
+
+.btn-send-message{
+    border: 0px;
+    display: inline-block;
+    padding: 7px 10px;
+    background-color: #4EC2F0;
+    color: #fff;
+    border-radius: 10px;
+    font-size: 15px;
+    
+}
+
+.task-description{
+    padding: 20px 10px;
+}
+
+.task-description h2{
+    font-size: 16px;
+    padding-bottom: 10px;
+}
+
+.task-info{
+    text-align: center;
+    background-color: #1d9bf0;
+    color: #fff;
+    border-radius: 4px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+    display: inline-block;
+    width: 100%;
+}
+
+.buttons{
+    width: 100%;
+}
+

@@ -1,0 +1,11 @@
+.settings-container{
+    width: 100%;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: rgba(17, 12, 46, 0.15) 0px 6px 100px 0px;
+    padding: 30px 15px;
+}
+
+.create-btn{
+    right: 55px;
+}

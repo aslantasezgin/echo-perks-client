@@ -1,0 +1,82 @@
+.announcements{
+width: 100%;
+display: flex;
+justify-content: flex-start;
+flex-wrap: wrap;
+
+
+}
+
+.announcement-card{
+    width: 23%;
+    height: auto;
+    background-color: #fff;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
+    margin-right: 20px;
+    position: relative;
+    margin-bottom: 20px;
+    transition: all 0.2s;
+
+}
+
+.announcement-card:hover{
+    transform: scale(1.05);
+}
+
+.announcement-date{
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 400;
+    color: #aaa;
+    padding: 4px 0px;
+    margin-bottom: 7px;
+}
+
+.announcement-img{
+    height: 160px;
+    width: 100%;
+}
+
+.announcement-img img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.announcement-text{
+    padding:10px 15px 40px 15px;
+}
+
+.announcement-text h2{
+    font-weight: 600;
+    margin-bottom: 10px;
+    font-size: 16px;
+    color: #222;
+    line-height: 20px;
+}
+
+.announcement-text p{
+    font-size: 13px;
+    color: #aaa;
+}
+
+.announcement-icon{
+    font-size: 23px;
+    position: absolute;
+    bottom: 15px;
+    right: 23px;
+    transition: all 0.2s;
+    display: block;
+    color: #aaa;
+    
+}
+
+
+
+.announcement-card:hover .announcement-icon{
+    color: #007DFC;
+    right: 20px;
+}   
