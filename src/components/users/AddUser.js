@@ -6,35 +6,40 @@ import MainModal from "../global/modal/MainModal";
 import { createUser } from "@/services/auth";
 import Swal from "sweetalert2";
 import BaseLoader from "../loader/baseLoader";
+import { getAllTeams } from "@/services/teams";
+import SetTeam from "../settings/SetTeam";
+import { getAllPositions } from "@/services/positions";
+import { getAllCountries, getCitiesFromCountry } from "@/services/location";
 
 const AddUser = (props) => {
   const [form, setForm] = useState({});
   const [errors, setErrors] = useState({});
   const [isLoading, setIsLoading] = useState(false);
-  const [userImg, setUserImg] = useState()
- 
+  const [userImg, setUserImg] = useState();
+  const [teams, setAllTeams] = useState([]);
+  const [positions, setAllPositions] = useState([]);
+  const [countries, setCountries] = useState([]);
+  const [cities, setCities] = useState([]);
+
   const handleUserImageUpload = (e) => {
-    const file = e.target.files[0]
-    transformFile(file)
-  }
-
-
+    const file = e.target.files[0];
+    transformFile(file);
+  };
 
   const transformFile = (file) => {
-   const reader = new FileReader()
-   if(file){
-    reader.readAsDataURL(file)
-    reader.onloadend = () => {
-    setUserImg(reader.result)
-    setField("img", reader.result)
+    const reader = new FileReader();
+    if (file) {
+      reader.readAsDataURL(file);
+      reader.onloadend = () => {
+        setUserImg(reader.result);
+        setField("img", reader.result);
+      };
+    } else {
+      setUserImg("");
     }
-   }else{
-    setUserImg("")
-   }
+  };
 
-  }
-
-
+  //setForm
 
   const setField = (field, value) => {
     setForm({
@@ -48,6 +53,8 @@ const AddUser = (props) => {
         [field]: null,
       });
   };
+
+  //validateForm
   const validateForm = () => {
     const {
       fullname,
@@ -60,6 +67,7 @@ const AddUser = (props) => {
       birthday,
       gender,
       password,
+      phoneNumber
     } = form;
     const newErrors = {};
     if (!fullname || !fullname === "")
@@ -67,6 +75,9 @@ const AddUser = (props) => {
 
     if (!username || !username === "")
       newErrors.username = "Please enter your username.";
+
+      if (!phoneNumber || !phoneNumber === "") newErrors.email = "Please enter your email.";
+
 
     if (!email || !email === "") newErrors.email = "Please enter your email.";
 
@@ -94,27 +105,29 @@ const AddUser = (props) => {
     return newErrors;
   };
 
+  //submit form
   const handleSubmit = async (e) => {
     e.preventDefault();
     const formErrors = validateForm();
     if (Object.keys(formErrors).length > 0) {
       setErrors(formErrors);
-      return; 
+      return;
     }
-  
+
     setIsLoading(true);
     try {
       const data = await createUser(form);
       setIsLoading(false);
-  
+
       if (data.isSuccess) {
         Swal.fire({
           icon: "success",
           text: data.message,
         }).then((result) => {
           if (result.isConfirmed) {
+            props.getUsers();
             props.onHide();
-            setForm({})
+            setForm({});
           }
         });
       } else {
@@ -131,7 +144,50 @@ const AddUser = (props) => {
       });
     }
   };
-  
+
+  //getAllTeams
+  const getTeams = async () => {
+    const data = await getAllTeams();
+    if (data.isSuccess == true) {
+      setAllTeams(data.teams);
+    }
+  };
+
+  //getAllPositions
+
+  const getPositions = async () => {
+    const data = await getAllPositions();
+    if (data.isSuccess == true) {
+      setAllPositions(data.positions);
+    }
+  };
+
+  //getCountries
+  const getCountries = async () => {
+    const data = await getAllCountries();
+    if (data.isSuccess == true) {
+      setCountries(data.countries);
+    }
+  };
+
+  //getCities
+  const getCities = async (id) => {
+    const data = await getCitiesFromCountry(id);
+    if (data.isSuccess == true) {
+      setCities(data.cities);
+    }
+  };
+
+  useEffect(() => {
+    getTeams();
+    getPositions();
+    getCountries();
+  }, []);
+
+  useEffect(() => {
+    getCities(form.countryId);
+    console.log(cities)
+  }, [form.countryId]);
 
   return (
     <MainModal {...props}>
@@ -177,9 +233,24 @@ const AddUser = (props) => {
       </Col>
 
       <Col md={4} className="mb-3">
-        <Form.Label>Email</Form.Label>
+        <Form.Label>Phone</Form.Label>
         <Form.Control
           type="text"
+          onChange={(e) => {
+            setField("phoneNumber", e.target.value);
+          }}
+          isInvalid={!!errors.phoneNumber}
+          className={!!errors.phoneNumber && "red-border"}
+        />
+        <Form.Control.Feedback type="invalid">
+          {errors.email}
+        </Form.Control.Feedback>
+      </Col>
+
+      <Col md={4} className="mb-3">
+        <Form.Label>Email</Form.Label>
+        <Form.Control
+          type="mail"
           onChange={(e) => {
             setField("email", e.target.value);
           }}
@@ -201,9 +272,9 @@ const AddUser = (props) => {
           className={!!errors.countryId && "red-border"}
         >
           <option value="0">Select</option>
-          <option value="1">Developer</option>
-          <option value="2">Designer</option>
-          <option value="3">Manager</option>
+          {countries.map((item) => {
+            return <option value={item.id}>{item.name}</option>;
+          })}
         </Form.Select>
         <Form.Control.Feedback type="invalid">
           {errors.countryId}
@@ -220,31 +291,17 @@ const AddUser = (props) => {
           className={!!errors.cityId && "red-border"}
         >
           <option value="0">Select</option>
-          <option value="1">Developer</option>
-          <option value="2">Designer</option>
-          <option value="3">Manager</option>
+
+          {form.countryId !== undefined || null ? (
+            cities.map((item) => (
+              <option key={item._id} value={item._id}>
+                {item.name}
+              </option>
+            ))
+          ) : ""}
         </Form.Select>
         <Form.Control.Feedback type="invalid">
           {errors.cityId}
-        </Form.Control.Feedback>
-      </Col>
-
-      <Col md={4} className="mb-3">
-        <Form.Label>Position</Form.Label>
-        <Form.Select
-          onChange={(e) => {
-            setField("positionId", e.target.value);
-          }}
-          isInvalid={!!errors.positionId}
-          className={!!errors.positionId && "red-border"}
-        >
-          <option value="0">Select</option>
-          <option value="1">Developer</option>
-          <option value="2">Designer</option>
-          <option value="3">Manager</option>
-        </Form.Select>
-        <Form.Control.Feedback type="invalid">
-          {errors.positionId}
         </Form.Control.Feedback>
       </Col>
 
@@ -258,12 +315,31 @@ const AddUser = (props) => {
           className={!!errors.teamId && "red-border"}
         >
           <option value="0">Select</option>
-          <option value="1">One</option>
-          <option value="2">Two</option>
-          <option value="3">Three</option>
+          {teams.map((item) => {
+            return <option key={item._id} value={item._id}>{item.teamName}</option>;
+          })}
         </Form.Select>
         <Form.Control.Feedback type="invalid">
           {errors.teamId}
+        </Form.Control.Feedback>
+      </Col>
+
+      <Col md={4} className="mb-3">
+        <Form.Label>Position</Form.Label>
+        <Form.Select
+          onChange={(e) => {
+            setField("positionId", e.target.value);
+          }}
+          isInvalid={!!errors.positionId}
+          className={!!errors.positionId && "red-border"}
+        >
+          <option value="0">Select</option>
+          {positions.map((item) => {
+            return <option value={item._id}>{item.positionName}</option>;
+          })}
+        </Form.Select>
+        <Form.Control.Feedback type="invalid">
+          {errors.positionId}
         </Form.Control.Feedback>
       </Col>
 
