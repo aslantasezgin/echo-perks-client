@@ -13,17 +13,18 @@ const MainModal = (props) => {
         </Modal.Title>
       </Modal.Header>
       <Modal.Body>
+      <form>
+
       <Row>
 
       {props.children}
 
 
-
       </Row>
+      </form>
+
       </Modal.Body>
-      <Modal.Footer>
-        <Button className='btn-save-modal' onClick={props.onHide}>{props.buttonText}</Button>
-      </Modal.Footer>
+
     </Modal>
   )
 }

@@ -7,11 +7,13 @@ import { login } from "@/services/auth";
 import { toast } from "react-toastify";
 import Swal from "sweetalert2";
 import { useRouter } from "next/navigation";
+import BaseLoader from "../loader/baseLoader";
 
 const LoginWrapper = () => {
   const router = useRouter();
   const [form, setForm] = useState({});
   const [errors, setErrors] = useState({});
+  const [isLoading, setIsLoading] = useState(false)
 
   const setField = (field, value) => {
     setForm({
@@ -43,14 +45,18 @@ const LoginWrapper = () => {
     if (Object.keys(formErrors).length > 0) {
       setErrors(formErrors);
     } else {
+
+      setIsLoading(true)
       const loginControl = await login(form);
       if (loginControl.isSuccess == true) {
+        setIsLoading(false)
         toast.success("Login successful.");
         document.cookie = `token=${loginControl.token}`;
         setTimeout(() => {
           router.push("/");
         }, 1000);
       } else {
+        setIsLoading(false)
         Swal.fire({
           icon: "error",
           title: "Login failed",
@@ -62,6 +68,7 @@ const LoginWrapper = () => {
 
   return (
     <div className="login-wrapper">
+      {isLoading ? <BaseLoader/> : ""}
       <div className="login-content">
         <span className="login-icon">
           <AwardFill />{" "}

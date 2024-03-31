@@ -1,6 +1,5 @@
 import { BASE_URL } from "./api";
-
-
+import { getTokenFromCookie } from "../helpers/getCookie";
 
 export const login = async(data) => {
     const response = await fetch(`${BASE_URL}/login`, {
@@ -11,4 +10,17 @@ export const login = async(data) => {
         body: JSON.stringify(data),
       });
       return await response.json();
+}
+
+export const createUser = async(data) => {
+  const response = await fetch(`${BASE_URL}/register`, {
+    method: 'POST',
+    credentials: 'include',
+    headers:{
+      'Content-Type': 'application/json',
+      'Cookie': `${getTokenFromCookie()}`
+    },
+    body: JSON.stringify(data),
+  })
+  return await response.json()
 }
