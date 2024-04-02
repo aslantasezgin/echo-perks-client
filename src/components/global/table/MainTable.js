@@ -36,7 +36,7 @@ const MainTable = (props) => {
           <div>
             <SearchBar {...props.searchProps} />
             <hr />
-            <BootstrapTable  pagination={ paginationFactory(options) } {...props.baseProps} filter={ filterFactory() } />
+            <BootstrapTable   pagination={ paginationFactory(options) } {...props.baseProps} filter={ filterFactory() } />
           </div>
         )}
       </ToolkitProvider>

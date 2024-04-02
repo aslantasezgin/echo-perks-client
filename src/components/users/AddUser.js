@@ -7,7 +7,6 @@ import { createUser } from "@/services/auth";
 import Swal from "sweetalert2";
 import BaseLoader from "../loader/baseLoader";
 import { getAllTeams } from "@/services/teams";
-import SetTeam from "../settings/SetTeam";
 import { getAllPositions } from "@/services/positions";
 import { getAllCountries, getCitiesFromCountry } from "@/services/location";
 
@@ -67,7 +66,7 @@ const AddUser = (props) => {
       birthday,
       gender,
       password,
-      phoneNumber
+      phoneNumber,
     } = form;
     const newErrors = {};
     if (!fullname || !fullname === "")
@@ -75,9 +74,8 @@ const AddUser = (props) => {
 
     if (!username || !username === "")
       newErrors.username = "Please enter your username.";
-
-      if (!phoneNumber || !phoneNumber === "") newErrors.email = "Please enter your email.";
-
+    if (!phoneNumber || !phoneNumber === "")
+      newErrors.phoneNumber = "Please enter your phone number.";
 
     if (!email || !email === "") newErrors.email = "Please enter your email.";
 
@@ -186,7 +184,6 @@ const AddUser = (props) => {
 
   useEffect(() => {
     getCities(form.countryId);
-    console.log(cities)
   }, [form.countryId]);
 
   return (
@@ -273,7 +270,11 @@ const AddUser = (props) => {
         >
           <option value="0">Select</option>
           {countries.map((item) => {
-            return <option value={item.id}>{item.name}</option>;
+            return (
+              <option key={item.id} value={item.id}>
+                {item.name}
+              </option>
+            );
           })}
         </Form.Select>
         <Form.Control.Feedback type="invalid">
@@ -292,13 +293,13 @@ const AddUser = (props) => {
         >
           <option value="0">Select</option>
 
-          {form.countryId !== undefined || null ? (
-            cities.map((item) => (
-              <option key={item._id} value={item._id}>
-                {item.name}
-              </option>
-            ))
-          ) : ""}
+          {form.countryId !== undefined || null
+            ? cities.map((item) => (
+                <option key={item._id} value={item._id}>
+                  {item.name}
+                </option>
+              ))
+            : ""}
         </Form.Select>
         <Form.Control.Feedback type="invalid">
           {errors.cityId}
@@ -316,7 +317,11 @@ const AddUser = (props) => {
         >
           <option value="0">Select</option>
           {teams.map((item) => {
-            return <option key={item._id} value={item._id}>{item.teamName}</option>;
+            return (
+              <option key={item._id} value={item._id}>
+                {item.teamName}
+              </option>
+            );
           })}
         </Form.Select>
         <Form.Control.Feedback type="invalid">
@@ -335,7 +340,11 @@ const AddUser = (props) => {
         >
           <option value="0">Select</option>
           {positions.map((item) => {
-            return <option value={item._id}>{item.positionName}</option>;
+            return (
+              <option key={item._id} value={item._id}>
+                {item.positionName}
+              </option>
+            );
           })}
         </Form.Select>
         <Form.Control.Feedback type="invalid">
@@ -367,6 +376,7 @@ const AddUser = (props) => {
           isInvalid={!!errors.gender}
           className={!!errors.gender && "red-border"}
         >
+          <option value="0">Select</option>
           <option value="1">Male</option>
           <option value="2">Female</option>
         </Form.Select>
