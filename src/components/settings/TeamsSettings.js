@@ -1,7 +1,5 @@
 "use client";
 import React, { useEffect, useState } from "react";
-import UsersData from "../../dummy/users.json";
-import TeamsData from "../../dummy/teams.json";
 import MainTable from "../global/table/MainTable";
 import {
   DashCircle,
@@ -15,6 +13,9 @@ import ToggleLead from "./ToggleLead";
 import Swal from "sweetalert2";
 import { getAllTeams } from "@/services/teams";
 import AddTeam from "./AddTeam";
+import { deleteTeam } from "@/services/teams";
+import { toast } from "react-toastify";
+import BaseLoader from "../loader/baseLoader";
 
 const TeamsSettings = () => {
   const [show, setShow] = useState(false);
@@ -24,6 +25,7 @@ const TeamsSettings = () => {
   const [editShow, setEditShow] = useState(false);
   const handleEditClose = () => setEditShow(false);
   const handleEditShow = () => setEditShow(true);
+  const [isLoading, setIsLoading] = useState(false);
 
   const [leadShow, setLeadShow] = useState(false);
   const handleLeadClose = () => setLeadShow(false);
@@ -75,7 +77,9 @@ const TeamsSettings = () => {
           }}>
             <PencilSquare />
           </button>
-          <button className="delete-row" onClick={deleteTeam}>
+          <button className="delete-row" onClick={() => {
+            deleteTeamSwal(row._id)
+          }}>
             <DashCircle />
           </button>
         </div>
@@ -84,7 +88,31 @@ const TeamsSettings = () => {
     },
   ];
 
-  const deleteTeam = () => {
+  const handleDeleteTeam = async (id) => {
+    try {
+      const result = await deleteTeam(id);
+      setIsLoading(true)
+      if (result.isSuccess) {
+        toast.success(result.message);
+        getTeams()
+        setIsLoading(false)
+        Swal.close();
+  
+      } else {
+        toast.error(result.message);
+        setIsLoading(false)
+      }
+    } catch (error) {
+      console.error(error);
+      toast.error("An error occurred while deleting the team.");
+      setIsLoading(false)
+
+    }
+  };
+  
+
+
+  const deleteTeamSwal = (id) => {
     Swal.fire({
       title: "Are You Sure?",
       text: "You are deleting the team",
@@ -94,15 +122,23 @@ const TeamsSettings = () => {
       cancelButtonColor: "#d33",
       cancelButtonText: "Cancel",
       confirmButtonText: "Yes",
-    }).then((result) => {
+    }).then(async (result) => {
       if (result.isConfirmed) {
-        Swal.close();
+        try {
+          await handleDeleteTeam(id);
+        } catch (error) {
+          console.error(error);
+          toast.error("An error occurred while deactivating the user.");
+        }
       }
     });
   };
+
   return (
     <>
         <div className='settings-container'>
+        {isLoading ? <BaseLoader /> : ""}
+
             <button className="create-btn" onClick={handleShow}>
         <span className="create-btn-icon">
           <PlusCircleFill />

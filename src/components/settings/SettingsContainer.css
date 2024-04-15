@@ -6,6 +6,6 @@
     padding: 30px 15px;
 }
 
-.create-btn{
-    right: 55px;
+.settings-container .create-btn{
+    right: 55px!important;
 }

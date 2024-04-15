@@ -68,3 +68,18 @@ export const getTeamDetail = async (id) => {
   });
   return await response.json();
 };
+
+
+export const deleteTeam = async(id) => {
+  const response = await fetch(`${BASE_URL}/deleteTeam/${id}`, {
+    method: 'DELETE',
+    credentials: 'include',
+    headers:{
+      'Content-Type': 'application/json',
+      'Cookie': `${getTokenFromCookie()}`,
+      "Cache-Control": "no-cache",
+
+    }
+  })
+  return await response.json()
+}

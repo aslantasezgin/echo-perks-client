@@ -187,11 +187,6 @@ const passiveUser = (id) => {
       setIsLoading(false);
     } else {
       setIsLoading(false);
-      Swal.fire({
-        title: "Hey, Wait!",
-        text: "You must be login",
-        icon: "warning",
-      });
     }
   };
 

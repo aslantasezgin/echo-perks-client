@@ -1,10 +1,10 @@
+import NotFound from "@/components/global/notFound/NotFound";
 import MainTable from "@/components/global/table/MainTable";
 import { formatDate } from "@/helpers/formatDate";
 import React from "react";
 
 const UserPointHistory = (props) => {
-  const imgURL =
-    "https://cdni.iconscout.com/illustration/premium/thumb/search-result-not-found-2130355-1800920.png";
+
   const columns = [
     {
       dataField: "pointType",
@@ -36,10 +36,7 @@ const UserPointHistory = (props) => {
           columns={columns}
         />
       ) : (
-        <div className="nothing-area">
-        <img className="nothing-img" style={{width:"100%", height:"100%",objectFit:"cover", objectPosition:"center", opacity:"1"}} src={imgURL}></img>
-        <h2 className="nothing-text">There's nothing to see here.</h2>
-        </div>
+        <NotFound/>
       )}
     </div>
   );

@@ -6,6 +6,7 @@ import paginationFactory from 'react-bootstrap-table2-paginator';
 import filterFactory, { textFilter, dateFilter, numberFilter } from 'react-bootstrap-table2-filter';
 
 import "./MainTable.css"
+import NotFound from "../notFound/NotFound";
 
 
 
@@ -36,7 +37,10 @@ const MainTable = (props) => {
           <div>
             <SearchBar {...props.searchProps} />
             <hr />
-            <BootstrapTable   pagination={ paginationFactory(options) } {...props.baseProps} filter={ filterFactory() } />
+            <BootstrapTable   pagination={ paginationFactory(options) } {...props.baseProps} filter={ filterFactory() } />  
+            
+            {/* {props.data && props.data.length > 0 ? "" : <NotFound/> } */}
+            
           </div>
         )}
       </ToolkitProvider>

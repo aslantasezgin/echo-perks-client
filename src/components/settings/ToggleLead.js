@@ -85,7 +85,7 @@ const ToggleLead = (props) => {
       setIsLoading(false);
       Swal.fire({
         title: "Hey, Wait!",
-        text: "You must be login",
+        text: data.message,
         icon: "warning",
       });
     }
