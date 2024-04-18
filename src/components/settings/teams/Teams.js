@@ -1,6 +1,6 @@
 "use client";
 import React, { useEffect, useState } from "react";
-import MainTable from "../global/table/MainTable";
+import MainTable from "../../global/table/MainTable";
 import {
   DashCircle,
   Eye,
@@ -15,7 +15,8 @@ import { getAllTeams } from "@/services/teams";
 import AddTeam from "./AddTeam";
 import { deleteTeam } from "@/services/teams";
 import { toast } from "react-toastify";
-import BaseLoader from "../loader/baseLoader";
+import BaseLoader from "../../loader/baseLoader";
+import "./SettingsContainer.css"
 
 const TeamsSettings = () => {
   const [show, setShow] = useState(false);

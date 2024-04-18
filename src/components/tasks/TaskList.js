@@ -1,5 +1,5 @@
 "use client";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import "./Tasks.css";
 import MainTable from "../global/table/MainTable";
 import {
@@ -11,7 +11,6 @@ import {
   PlusCircleFill,
   Trash,
 } from "react-bootstrap-icons";
-import TaskData from "../../dummy/tasks.json";
 import filterFactory, {
   dateFilter,
   Comparator,
@@ -21,12 +20,13 @@ import AddTask from "./AddTask";
 import ViewTask from "./ViewTask/ViewTask";
 
 import Swal from "sweetalert2";
+import { getAllTasks } from "@/services/tasks";
 
 const TaskList = () => {
-  const tasks = TaskData;
-
   const [showStartDateFilter, setShowStartDateFilter] = useState(false);
   const [showEndDateFilter, setShowEndDateFilter] = useState(false);
+  const [tasks, setTasks] = useState([]);
+  const [taskId, setTaskId] = useState();
 
   const toggleStartDateFilter = () => {
     setShowStartDateFilter(!showStartDateFilter);
@@ -53,24 +53,36 @@ const TaskList = () => {
     return false;
   };
 
+  //getTasks
+  const getTasks = async () => {
+    const data = await getAllTasks();
+    if (data.isSuccess == true) {
+      setTasks(data.tasks);
+    }
+  };
+
+  useEffect(() => {
+    getTasks();
+  }, []);
+
   const columns = [
     {
-      dataField: "task_title",
+      dataField: "title",
       text: "Title",
       searchable: true,
     },
     {
-      dataField: "task_description",
+      dataField: "description",
       text: "Description",
       searchable: false,
     },
     {
-      dataField: "task_person",
+      dataField: "userFullname",
       text: "Person",
       searchable: false,
     },
     {
-      dataField: "task_start_date",
+      dataField: "startDate",
       text: (
         <>
           <span>Start Date</span>
@@ -87,7 +99,7 @@ const TaskList = () => {
       }),
     },
     {
-      dataField: "task_end_date",
+      dataField: "endDate",
       text: (
         <>
           <span>End Date</span>
@@ -105,26 +117,27 @@ const TaskList = () => {
     },
 
     {
-      dataField: "Point",
+      dataField: "point",
       text: "Point",
       searchable: false,
     },
     {
-      dataField: "task_status",
-      text: "task_status",
+      dataField: "taskStatus",
+      text: "Statu",
       searchable: false,
       formatter: (cellContent, row) => {
         console.log(row, cellContent);
         if (cellContent == 0) {
-          return <div className="task-btn process">In process</div>;
-        } else if (cellContent == 1) {
-          return <div className="task-btn completed">Completed</div>;
-        } else if (cellContent == 2) {
-          return <div className="task-btn overdue">Overdue</div>;
-        } else if (cellContent == 4) {
-          return <div className="task-btn readyTest">Ready For Test</div>;
-        } else {
           return <div className="task-btn pending">Pending</div>;
+        } else if (cellContent == 1) {
+          return <div className="task-btn process">In process</div>;
+        } else if (cellContent == 2) {
+          return <div className="task-btn readyTest">Ready For Test</div>;
+        } else if (cellContent == 3) {
+          return <div className="task-btn completed">Completed</div>;
+        } else {
+          return <div className="task-btn overdue">Overdue</div>;
+
         }
       },
     },
@@ -132,15 +145,17 @@ const TaskList = () => {
       dataField: "actions",
       text: "Actions",
       formatter: (cellContent, row) => {
-        if (
-          row.task_status == 0 ||
-          row.task_status == 1 ||
-          row.task_status == 2
-        ) {
+        if (row.taskStatus == 0) {
           return (
             <div className="row-buttons">
-              <button className="edit-row" onClick={handleViewShow}>
+              <button className="edit-row" onClick={() => {
+                handleViewShow()
+                setTaskId(row._id)
+              }}>
                 <Eye />
+              </button>
+              <button className="delete-row" onClick={deleteTask}>
+                <Trash />
               </button>
             </div>
           );
@@ -149,9 +164,6 @@ const TaskList = () => {
             <div className="row-buttons">
               <button className="edit-row" onClick={handleViewShow}>
                 <Eye />
-              </button>
-              <button className="delete-row" onClick={deleteTask}>
-                <Trash />
               </button>
             </div>
           );
@@ -206,7 +218,8 @@ const TaskList = () => {
         <ViewTask
           show={viewShow}
           onHide={() => handleViewClose()}
-          modalTitle="1014 | Development"
+          
+          taskId={taskId}
         />
         <MainTable sizePerPage={10} data={tasks} columns={columns} />
       </div>

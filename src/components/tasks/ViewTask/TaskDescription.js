@@ -1,52 +1,61 @@
 "use client";
-import React, { useState } from "react";
+import { formatDate } from "@/helpers/formatDate";
+import React, { useEffect, useState } from "react";
 import { DropdownButton, Dropdown, ButtonGroup } from "react-bootstrap";
 
-const MyDropdown = () => {
+const MyDropdown = (props) => {
   const [selectedItem, setSelectedItem] = useState("Pending");
 
   const handleItemClick = (eventKey) => {
     setSelectedItem(eventKey);
   };
 
+
+  useEffect(() => {
+    setSelectedItem(props.taskDetail.taskStatus)
+  },[props.taskDetail.taskStatus])
+
   return (
     <>
-
-      <span className="task-info">End Date: 10.11.2024</span>
-      <span className="task-info">Point: 1000</span>
+      <span className="task-info">Start Date: {formatDate(props.taskDetail.startDate)} </span>
+      <span className="task-info">End Date: {formatDate(props.taskDetail.endDate)} </span>
+      <span className="task-info">Point: {props.taskDetail.point}</span>
 
       <DropdownButton
         as={ButtonGroup}
         key={"warning"}
         variant={
           selectedItem == 0
-            ? "secondary"
+            ? "warning"
             : selectedItem == 1
-            ? "success" : selectedItem == 4 ? "primary"
-            : "warning"
+            ? "secondary"
+            : selectedItem == 2
+            ? "primary"
+            : "success"
         }
         title={
           selectedItem == 0
-            ? "In Process"
+            ? "Pending"
             : selectedItem == 1
-            ? "Completed" : selectedItem == 4 ? "Ready For Test"
-            : "Pending"
+            ? "In Process"
+            : selectedItem == 2
+            ? "Ready For Test"
+            : "Completed"
         }
         className="buttons"
       >
-        <Dropdown.Item eventKey="3" onClick={() => handleItemClick(3)}>
+        <Dropdown.Item eventKey={0} onClick={() => handleItemClick(0)}>
           Pending
         </Dropdown.Item>
-        <Dropdown.Item eventKey="0" onClick={() => handleItemClick(0)}>
+        <Dropdown.Item eventKey={1} onClick={() => handleItemClick(1)}>
           In Process
         </Dropdown.Item>
-        <Dropdown.Item eventKey="4" onClick={() => handleItemClick(4)}>
+        <Dropdown.Item eventKey={2} onClick={() => handleItemClick(2)}>
           Ready For Test
         </Dropdown.Item>
-        <Dropdown.Item eventKey="1" onClick={() => handleItemClick(1)}>
+        <Dropdown.Item eventKey={3} onClick={() => handleItemClick(3)}>
           Completed
         </Dropdown.Item>
-
       </DropdownButton>
     </>
   );

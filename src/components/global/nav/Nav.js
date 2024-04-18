@@ -31,7 +31,7 @@ const Nav = () => {
      <li className={pathname == "/rewards" ? "active" : ""} ><span className='nav-icon'><Shop/> </span> <Link href={"/rewards"}>Rewards</Link></li>
 
      <label className='nav-label'><span className='label-icon'><Sliders/> </span> Settings</label>
-     <li className={pathname == "/settings" ? "active" : ""} ><span className='nav-icon'><Sliders2/> </span> <Link href={"/settings"}>Teams</Link></li>
+     <li className={pathname == "/teams" ? "active" : ""} ><span className='nav-icon'><Sliders2/> </span> <Link href={"/teams"}>Teams</Link></li>
 
      </ul>
 

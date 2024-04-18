@@ -2,7 +2,7 @@
 import React, { useState } from "react";
 import { Form } from "react-bootstrap";
 import Col from "react-bootstrap/Col";
-import MainModal from "../global/modal/MainModal";
+import MainModal from "../../global/modal/MainModal";
 import Swal from "sweetalert2";
 import { createTeam } from "@/services/teams";
 

@@ -3,11 +3,11 @@ import { Form } from "react-bootstrap";
 import TaskMessage from "./TaskMessage";
 import Col from "react-bootstrap/Col";
 
-const TaskMessages = () => {
+const TaskMessages = (props) => {
   return (
     <>
       <div className="task-messages">
-        <TaskMessage />
+        <TaskMessage taskDetail={props.taskDetail} />
       </div>
 
       <div className="message-area">
