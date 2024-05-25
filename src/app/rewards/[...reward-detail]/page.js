@@ -5,7 +5,6 @@ import React from 'react'
 const RewardDetail = () => {
   return (
     <>
-    <MainContentTitle title={"SUMMER HOLIDAY AWARD"}/>
     <RewardsDetail/>
     </>
   )

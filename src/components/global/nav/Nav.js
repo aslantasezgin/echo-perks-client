@@ -2,7 +2,7 @@
 import Link from 'next/link'
 import React from 'react'
 import "./Nav.css"
-import { Calendar2Range, CartPlus, CartPlusFill, ClipboardCheck, ClipboardData, FileBarGraph, GiftFill, House, Newspaper, People, PersonLinesFill, Shop, Sliders, Sliders2 } from 'react-bootstrap-icons'
+import { Calendar2Range, CartPlus, CartPlusFill, ClipboardCheck, ClipboardData, FileBarGraph, Gift, GiftFill, House, Newspaper, People, PersonLinesFill, Shop, Sliders, Sliders2 } from 'react-bootstrap-icons'
 import { usePathname } from 'next/navigation';
 
 const Nav = () => {
@@ -29,6 +29,7 @@ const Nav = () => {
 
      <label className='nav-label'><span className='label-icon'><GiftFill/> </span> Rewards</label>
      <li className={pathname == "/rewards" ? "active" : ""} ><span className='nav-icon'><Shop/> </span> <Link href={"/rewards"}>Rewards</Link></li>
+     <li className={pathname == "/rewards-management" ? "active" : ""} ><span className='nav-icon'><Gift/> </span> <Link href={"/rewards-management"}>Rewards Management</Link></li>
 
      <label className='nav-label'><span className='label-icon'><Sliders/> </span> Settings</label>
      <li className={pathname == "/teams" ? "active" : ""} ><span className='nav-icon'><Sliders2/> </span> <Link href={"/teams"}>Teams</Link></li>

@@ -43,3 +43,17 @@ export const getTaskDetail = async (id) => {
   });
   return await response.json();
 };
+
+
+export const updateTasks = async(id,data) => {
+  const response = await fetch(`${BASE_URL}/updateTask/${id}`, {
+    method: 'PUT',
+    credentials: 'include',
+    headers:{
+      'Content-Type': 'application/json',
+      'Cookie': `${getTokenFromCookie()}`
+    },
+    body: JSON.stringify(data),
+  })
+  return await response.json()
+}

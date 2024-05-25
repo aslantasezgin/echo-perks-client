@@ -6,14 +6,6 @@ const RewardsContainer = () => {
   return (
     <div className='rewards'>
     <RewardCard/>
-    <RewardCard/>
-    <RewardCard/>
-    <RewardCard/>
-    <RewardCard/>
-    <RewardCard/>
-    <RewardCard/>
-    <RewardCard/>
-    <RewardCard/>
 
     </div>
   )

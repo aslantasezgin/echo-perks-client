@@ -17,26 +17,29 @@ const ViewTask = (props) => {
     setIsLoading(true);
     const data = await getTaskDetail(id);
     if (data.isSuccess == true) {
-      console.log(data);
       setTaskDetail(data.task);
       setIsLoading(false);
     }
   };
 
   useEffect(() => {
-    getTask(props.taskId)
+    if(props.taskId){
+      getTask(props.taskId)
+    }
   }, [props.taskId])
+
+ 
 
   return (
     <MainModal {...props} modalTitle={taskDetail.title} buttonText={"Save"} modalSize="xl">
       <Col md={9} className="task-messages-content">
-      <TaskMessages taskDetail={taskDetail}/>
+      <TaskMessages taskId={props.taskId} taskDetail={taskDetail}/>
       </Col>
 
       <Col md={3}>
         <div className="task-description">
 
-         <TaskDescription taskDetail={taskDetail}/>
+         <TaskDescription getTasks={props.getTasks} taskDetail={taskDetail}/>
        
         </div>
       </Col>

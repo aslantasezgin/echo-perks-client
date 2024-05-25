@@ -7,6 +7,7 @@ import MainLayout from "@/components/layouts/MainLayout";
 import { usePathname } from "next/navigation";
 import { MetaData } from "@/components/global/meta/MetaData";
 import LoginWrapper from "@/components/login/LoginWrapper";
+import 'react-loading-skeleton/dist/skeleton.css'
 
 export default function RootLayout({ children, isLoginPage }) {
   const path = usePathname();

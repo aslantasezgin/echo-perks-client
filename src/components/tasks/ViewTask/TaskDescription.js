@@ -1,15 +1,46 @@
 "use client";
+import BaseLoader from "@/components/loader/baseLoader";
 import { formatDate } from "@/helpers/formatDate";
+import { updateTasks } from "@/services/tasks";
 import React, { useEffect, useState } from "react";
 import { DropdownButton, Dropdown, ButtonGroup } from "react-bootstrap";
+import Skeleton from "react-loading-skeleton";
+import Swal from "sweetalert2";
 
 const MyDropdown = (props) => {
-  const [selectedItem, setSelectedItem] = useState("Pending");
+  const [selectedItem, setSelectedItem] = useState(props.taskDetail.taskStatus);
+  const [isLoading, setIsLoading] = useState(false);
 
-  const handleItemClick = (eventKey) => {
-    setSelectedItem(eventKey);
+  const handleItemClick = async (eventKey) => {
+    const payload = {
+      "taskStatus": eventKey
+    }
+    setIsLoading(true);
+
+    const data = await updateTasks(props.taskDetail._id, payload);
+    if(data.isSuccess){
+      setIsLoading(false);
+      setSelectedItem(eventKey);
+      Swal.fire({
+        icon: "success",
+        text: data.message,
+      }).then((result) => {
+        if (result.isConfirmed) {
+          props.getTasks();
+        }
+      });
+    }else{
+      setIsLoading(false);
+
+      Swal.fire({
+        icon: "error",
+        text: data.error.message,
+      });
+    }
+
   };
 
+  console.log(selectedItem)
 
   useEffect(() => {
     setSelectedItem(props.taskDetail.taskStatus)
@@ -17,11 +48,13 @@ const MyDropdown = (props) => {
 
   return (
     <>
+          {isLoading ? <BaseLoader /> : ""}
+
       <span className="task-info">Start Date: {formatDate(props.taskDetail.startDate)} </span>
       <span className="task-info">End Date: {formatDate(props.taskDetail.endDate)} </span>
-      <span className="task-info">Point: {props.taskDetail.point}</span>
+      <span className="task-info">Point: {props.taskDetail.point }</span>
 
-      <DropdownButton
+      {selectedItem == undefined ? <Skeleton/> : selectedItem == 3 ? "" : <DropdownButton
         as={ButtonGroup}
         key={"warning"}
         variant={
@@ -33,6 +66,7 @@ const MyDropdown = (props) => {
             ? "primary"
             : "success"
         }
+
         title={
           selectedItem == 0
             ? "Pending"
@@ -43,8 +77,10 @@ const MyDropdown = (props) => {
             : "Completed"
         }
         className="buttons"
+
       >
-        <Dropdown.Item eventKey={0} onClick={() => handleItemClick(0)}>
+
+      <Dropdown.Item eventKey={0} onClick={() => handleItemClick(0)}>
           Pending
         </Dropdown.Item>
         <Dropdown.Item eventKey={1} onClick={() => handleItemClick(1)}>
@@ -55,8 +91,12 @@ const MyDropdown = (props) => {
         </Dropdown.Item>
         <Dropdown.Item eventKey={3} onClick={() => handleItemClick(3)}>
           Completed
-        </Dropdown.Item>
-      </DropdownButton>
+        </Dropdown.Item> 
+       
+      </DropdownButton> }
+
+      {selectedItem == 3 ? <img  className="task-completed-img" src="img/task_completed.jpg"></img> : ""}
+      
     </>
   );
 };

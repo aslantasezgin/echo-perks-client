@@ -7,7 +7,7 @@ import {
 } from "react-bootstrap-icons";
 import "./Tasks.css";
 
-const TaskStatistics = () => {
+const TaskStatistics = (props) => {
   const [total, setTotal] = useState(0);
   const [completed, setCompleted] = useState(0);
   const [overdue, setOverdue] = useState(0);
@@ -15,64 +15,90 @@ const TaskStatistics = () => {
   const [pending, setPending] = useState(0);
 
   useEffect(() => {
-    const totalInterval = setInterval(() => {
-      setTotal((prevTotal) => {
-        const newTotal = prevTotal + 1;
-        if (newTotal === 40) {
-          clearInterval(totalInterval);
-        }
-        return newTotal;
-      });
-    }, 50);
+    setTotal(props.tasks.length)
+    setPending(props.tasks.filter(task => task.taskStatus === 0).length)
+    setInProcess(props.tasks.filter(task => task.taskStatus === 1).length)
+    setOverdue(props.tasks.filter(task => task.taskStatus === 2).length)
+    setCompleted(props.tasks.filter(task => task.taskStatus === 3).length)
+  })
 
-    const completedInterval = setInterval(() => {
-      setCompleted((prevCompleted) => {
-        const newCompleted = prevCompleted + 1;
-        if (newCompleted === 30) {
-          clearInterval(completedInterval);
-        }
-        return newCompleted;
-      });
-    }, 50);
+  useEffect(() => {
 
-    const overdueInterval = setInterval(() => {
-      setOverdue((prevOverdue) => {
-        const newOverdue = prevOverdue + 1;
-        if (newOverdue === 5) {
-          clearInterval(overdueInterval);
+   
+      const totalInterval = setInterval(() => {
+        if(total > 0){
+          setTotal((prevTotal) => {
+            const newTotal = prevTotal + 1;
+            if (newTotal === total) {
+              clearInterval(totalInterval);
+            }
+            return newTotal;
+          });
         }
-        return newOverdue;
-      });
-    }, 50);
-    const inProcessInterval = setInterval(() => {
-      setInProcess((prevInProcess) => {
-        const newInProcess = prevInProcess + 1;
-        if (newInProcess === 5) {
-          clearInterval(inProcessInterval);
+
+      }, 50);
+
+      const completedInterval = setInterval(() => {
+        if(completed > 0){
+          setCompleted((prevCompleted) => {
+            const newCompleted = prevCompleted + 1;
+            if (newCompleted === completed) {
+              clearInterval(completedInterval);
+            }
+            return newCompleted;
+          });
         }
-        return newInProcess;
-      });
-    }, 50);
 
-    const pendingInterval = setInterval(() => {
-      setPending((prevPending) => {
-        const newPending = prevPending + 1;
-        if (newPending === 5) {
-          clearInterval(pendingInterval);
+      }, 50);
+
+      const overdueInterval = setInterval(() => {
+        if (overdue > 0) {
+          setOverdue((prevOverdue) => {
+            const newOverdue = prevOverdue + 1;
+            if (newOverdue == 0) {
+              return newOverdue;
+            }
+            if (newOverdue === overdue) {
+              clearInterval(overdueInterval);
+            }
+            return newOverdue;
+          });
         }
-        return newPending;
-      });
-    }, 50);
+      }, 50);
+      const inProcessInterval = setInterval(() => {
+        if (inProcess > 0) {
+          setInProcess((prevInProcess) => {
+            const newInProcess = prevInProcess + 1;
+            if (newInProcess === inProcess) {
+              clearInterval(inProcessInterval);
+            }
+            return newInProcess;
+          });
+        }
+      }, 50);
 
-    return () => {
-      clearInterval(totalInterval);
-      clearInterval(completedInterval);
-      clearInterval(overdueInterval);
-      clearInterval(inProcessInterval);
-      clearInterval(pendingInterval);
+      const pendingInterval = setInterval(() => {
+        if(pending > 0){
+          setPending((prevPending) => {
+            const newPending = prevPending + 1;
+            if (newPending === pending) {
+              clearInterval(pendingInterval);
+            }
+            return newPending;
+          });
+        }
 
-    };
-  }, []);
+      }, 50);
+
+      return () => {
+        clearInterval(totalInterval);
+        clearInterval(completedInterval);
+        clearInterval(overdueInterval);
+        clearInterval(inProcessInterval);
+        clearInterval(pendingInterval);
+      };
+ 
+  }, [props.tasks]);
 
   return (
     <div className="task-statistics">

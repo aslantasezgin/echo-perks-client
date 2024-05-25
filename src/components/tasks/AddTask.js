@@ -6,6 +6,7 @@ import MainModal from "../global/modal/MainModal";
 import { getTeamUsers } from "@/services/teams";
 import { createTask, getAllTasks } from "@/services/tasks";
 import Swal from "sweetalert2";
+import BaseLoader from "../loader/baseLoader";
 
 const AddTask = (props) => {
   const [startDate, setStartDate] = useState("");
@@ -13,7 +14,7 @@ const AddTask = (props) => {
   const [form, setForm] = useState({});
   const [errors, setErrors] = useState({});
   const [isLoading, setIsLoading] = useState(false);
-  const [teamUsers, setTeamUsers] = useState([])
+  const [teamUsers, setTeamUsers] = useState([]);
   const today = new Date().toISOString().split("T")[0];
 
   const handleStartDateChange = (e) => {
@@ -49,29 +50,29 @@ const AddTask = (props) => {
     const { title, description, startDate, endDate, userId, point } = form;
     const newErrors = {};
     if (!title || !title === "") newErrors.title = "Please enter task title.";
-    if (!description || !description === "") newErrors.description = "Please enter task description.";
-    if (!startDate || !startDate === "") newErrors.startDate = "Please enter task startDate.";
-    if (!endDate || !endDate === "") newErrors.endDate = "Please enter task endDate.";
+    if (!description || !description === "")
+      newErrors.description = "Please enter task description.";
+    if (!startDate || !startDate === "")
+      newErrors.startDate = "Please enter task startDate.";
+    if (!endDate || !endDate === "")
+      newErrors.endDate = "Please enter task endDate.";
     if (!userId || !userId === "") newErrors.userId = "Please select user.";
     if (!point || !point === "") newErrors.point = "Please enter the point.";
 
     return newErrors;
   };
 
-    //getTeamUsers
-    const getTeamsUsers = async () => {
-      const data = await getTeamUsers();
-      if (data.isSuccess == true) {
-        setTeamUsers(data.users);
-      }
-    };
+  //getTeamUsers
+  const getTeamsUsers = async () => {
+    const data = await getTeamUsers();
+    if (data.isSuccess == true) {
+      setTeamUsers(data.users);
+    }
+  };
 
-
-
-    useEffect(() => {
-      getTeamsUsers()
-    }, [])
-  
+  useEffect(() => {
+    getTeamsUsers();
+  }, []);
 
   //submit form
   const handleSubmit = async (e) => {
@@ -93,6 +94,7 @@ const AddTask = (props) => {
           text: data.message,
         }).then((result) => {
           if (result.isConfirmed) {
+            props.getTasks();
             props.onHide();
             setForm({});
           }
@@ -115,6 +117,8 @@ const AddTask = (props) => {
   const [leadPoint, setLeadPoint] = useState(1240);
   return (
     <MainModal {...props} buttonText={"Create"}>
+      {isLoading ? <BaseLoader /> : ""}
+
       <Col md={6}>
         <Form.Label>Title</Form.Label>
         <Form.Control
@@ -131,7 +135,7 @@ const AddTask = (props) => {
         </Form.Control.Feedback>
       </Col>
 
-      <Col md={6} >
+      <Col md={6}>
         <Form.Label>User</Form.Label>
         <Form.Select
           onChange={(e) => {
@@ -142,16 +146,15 @@ const AddTask = (props) => {
         >
           <option value="0">Select User</option>
           {teamUsers.map((item) => {
-            return(
-          <option value={item._id}>{item.fullname}</option>)
+            return <option value={item._id}>{item.fullname}</option>;
           })}
         </Form.Select>
         <Form.Control.Feedback type="invalid">
-          {errors.userId  }
+          {errors.userId}
         </Form.Control.Feedback>
       </Col>
 
-      <Col md={12}  className="mt-3">
+      <Col md={12} className="mt-3">
         <Form.Label>Description</Form.Label>
         <Form.Control
           as="textarea"
@@ -167,7 +170,7 @@ const AddTask = (props) => {
         </Form.Control.Feedback>
       </Col>
 
-      <Col md={4}  className="mt-3">
+      <Col md={4} className="mt-3">
         <Form.Label>Start Date</Form.Label>
         <Form.Control
           type="date"
@@ -182,7 +185,7 @@ const AddTask = (props) => {
         </Form.Control.Feedback>
       </Col>
 
-      <Col md={4}  className="mt-3">
+      <Col md={4} className="mt-3">
         <Form.Label>Due Date</Form.Label>
         <Form.Control
           type="date"
@@ -197,7 +200,7 @@ const AddTask = (props) => {
         </Form.Control.Feedback>
       </Col>
 
-      <Col md={4}  className="mt-3">
+      <Col md={4} className="mt-3">
         <Form.Label>Point - Remaining Points: {leadPoint} </Form.Label>
         <Form.Control
           type="number"
@@ -213,10 +216,9 @@ const AddTask = (props) => {
           className={!!errors.point && "red-border"}
         />
         <Form.Control.Feedback type="invalid">
-          {errors.point }
+          {errors.point}
         </Form.Control.Feedback>
       </Col>
-
 
       <Col md={12} className="mt-3">
         <button
