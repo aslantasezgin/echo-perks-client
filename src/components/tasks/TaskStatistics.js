@@ -102,6 +102,7 @@ const TaskStatistics = (props) => {
 
   return (
     <div className="task-statistics">
+      
       <div className="task-statistic-box">
         <h3>
           Total: <span className="task-statistic-numb">{total}</span>{" "}

@@ -55,6 +55,24 @@ export const updateReward = async(id,data) => {
 }
 
 
+export const earnReward = async(id) => {
+  const response = await fetch(`${BASE_URL}/earnReward/${id}`, {
+    method: 'POST',
+    credentials: 'include',
+    headers:{
+      'Content-Type': 'application/json',
+      'Cookie': `${getTokenFromCookie()}`
+    },
+    body: JSON.stringify({
+    pointType:2
+    }),
+
+  })
+  return await response.json()
+}
+
+
+
 export const deleteReward = async(id) => {
   const response = await fetch(`${BASE_URL}/deleteReward/${id}`, {
     method: 'DELETE',

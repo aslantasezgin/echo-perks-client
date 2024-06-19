@@ -2,7 +2,7 @@
 import Link from 'next/link'
 import React from 'react'
 import "./Nav.css"
-import { Calendar2Range, CartPlus, CartPlusFill, ClipboardCheck, ClipboardData, FileBarGraph, Gift, GiftFill, House, Newspaper, People, PersonLinesFill, Shop, Sliders, Sliders2 } from 'react-bootstrap-icons'
+import { AppIndicator, BagCheck, Calendar2Range, CartPlus, CartPlusFill, ClipboardCheck, ClipboardData, FileBarGraph, Gift, GiftFill, House, Newspaper, People, PersonLinesFill, Shop, Sliders, Sliders2 } from 'react-bootstrap-icons'
 import { usePathname } from 'next/navigation';
 
 const Nav = () => {
@@ -26,6 +26,8 @@ const Nav = () => {
      <label className='nav-label'><span className='label-icon'><ClipboardData/> </span> Activites</label>
      <li className={pathname == "/tasks" ? "active" : ""}><span className='nav-icon'><ClipboardCheck/> </span> <Link href={"/tasks"}>Tasks</Link></li>
      <li className={pathname == "/activity" ? "active" : ""}><span className='nav-icon'><FileBarGraph/> </span> <Link href={"/activity"}>Activity</Link></li>
+     <li  className={pathname == "/notifications" ? "active" : ""}><span className='nav-icon'><AppIndicator/> </span> <Link href={"/notifications"}>Notifications</Link></li>
+     <li  className={pathname == "/orders" ? "active" : ""}><span className='nav-icon'><BagCheck/> </span> <Link href={"/orders"}>Orders</Link></li>
 
      <label className='nav-label'><span className='label-icon'><GiftFill/> </span> Rewards</label>
      <li className={pathname == "/rewards" ? "active" : ""} ><span className='nav-icon'><Shop/> </span> <Link href={"/rewards"}>Rewards</Link></li>
